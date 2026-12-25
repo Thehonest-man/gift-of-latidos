@@ -30,6 +30,30 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gift-number{font:10px Arial,sans-serif;letter-spacing:.22em;color:var(--rose);text-transform:uppercase}
 h2{font-size:27px;font-weight:500;color:var(--pale);margin:9px 0}
 .gift-copy{font:14px/1.7 Arial,sans-serif;color:#ead9e4;margin:0}
+.gift-message{
+  position:relative;
+  margin:22px 0 0;
+  padding:16px clamp(12px,4vw,24px);
+  border:1px solid #e9a9c544;
+  border-radius:12px;
+  background:linear-gradient(150deg,#e9a9c518,#e9a9c508);
+  color:var(--pale);
+  font-size:clamp(16px,3.5vw,19px);
+  font-style:italic;
+  line-height:1.6;
+  text-wrap:pretty;
+}
+.gift-message::before{
+  content:"";
+  position:absolute;
+  top:-4px;
+  left:50%;
+  width:7px;
+  height:7px;
+  border:1px solid var(--rose);
+  background:var(--plum);
+  transform:translateX(-50%) rotate(45deg);
+}
 .notice{font:11px/1.7 Arial,sans-serif;color:#cdb8c8;margin:20px auto 0;max-width:440px}
 .rules{margin:28px auto 0;max-width:440px;text-align:left;border-top:1px solid #ffffff20;padding-top:20px}
 .rules h3{text-align:center;color:var(--pale);font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -63,6 +87,7 @@ footer{margin-top:20px;color:#b99caf;font:10px Arial,sans-serif;letter-spacing:.
 <button class="action" id="reveal" type="button" disabled>Reveal my gift</button>
 <section id="result" aria-live="polite">
 <div class="gift-number" id="gift-number"></div><h2 id="gift-title"></h2><p class="gift-copy" id="gift-copy"></p>
+<p class="gift-message">Some gifts are more than things; they are little reminders that someone thought of you. Whatever you choose, may it bring a smile to your face and create a beautiful memory.</p>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
 <a class="gallery-link" href="/gallery/">View gift gallery <span aria-hidden="true">→</span></a>
