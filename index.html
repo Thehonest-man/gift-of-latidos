@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21172b">
+<title>Gift of Latidos</title>
+<style>
+:root{--plum:#21172b;--rose:#e9a9c5;--pale:#f8dceb;--cream:#fff8fc;--muted:#d8bfd0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 10%,#54334f 0,transparent 36%),radial-gradient(ellipse at 90% 85%,#493044 0,transparent 35%),linear-gradient(145deg,#17111e,#281b30 58%,#1b1422);display:grid;place-items:center;padding:28px 16px;overflow-x:hidden}
+main{width:min(100%,620px);position:relative}
+.card{position:relative;overflow:hidden;border:1px solid rgba(248,220,235,.35);border-radius:28px;padding:clamp(24px,6vw,48px);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 25px 80px #09060d99,inset 0 1px rgba(255,255,255,.12);text-align:center}
+.crystal{position:absolute;color:#f8dceb;opacity:.7;text-shadow:0 0 14px #f8dceb;pointer-events:none;font-size:24px}
+.c1{top:20px;left:24px}.c2{top:48px;right:28px;font-size:17px}.c3{bottom:24px;left:32px;font-size:17px}.c4{bottom:45px;right:24px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font:600 10px/1.5 Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:.035em;margin:13px 0 9px;color:var(--pale);font-weight:500;text-shadow:0 2px 25px #e9a9c544}
+.subtitle{font-style:italic;color:var(--muted);font-size:16px;margin:0 auto 24px;max-width:390px;line-height:1.6}
+.rule{height:1px;width:82px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.prompt{font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f1c9dc;margin:0 0 16px}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 auto 22px;max-width:390px}
+.number{border:1px solid #d9b5cc88;background:#ffffff0a;color:#fff4fa;border-radius:15px;aspect-ratio:1;display:grid;place-items:center;font:500 25px Georgia,serif;cursor:pointer;transition:.2s}
+.number:hover{transform:translateY(-3px);border-color:var(--rose);box-shadow:0 8px 24px #e9a9c522}
+.number[aria-pressed=true]{background:linear-gradient(145deg,#f5c9dd,#d78eaf);color:#291a2b;border-color:#ffe8f2;box-shadow:0 0 0 3px #e9a9c526}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.action{width:min(100%,330px);border:0;border-radius:999px;padding:15px 22px;background:linear-gradient(100deg,#f3c6da,#d98eaf);color:#281a2b;font:700 11px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 25px #e9a9c533}
+.action:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+#result{display:none;margin:25px auto 0;padding:22px 18px;border-radius:18px;background:#ffffff0b;border:1px solid #e9a9c566;max-width:420px;animation:appear .35s ease}
+#result.show{display:block}
+.gift-number{font:10px Arial,sans-serif;letter-spacing:.22em;color:var(--rose);text-transform:uppercase}
+h2{font-size:27px;font-weight:500;color:var(--pale);margin:9px 0}
+.gift-copy{font:14px/1.7 Arial,sans-serif;color:#ead9e4;margin:0}
+.notice{font:11px/1.7 Arial,sans-serif;color:#cdb8c8;margin:20px auto 0;max-width:440px}
+.rules{margin:28px auto 0;max-width:440px;text-align:left;border-top:1px solid #ffffff20;padding-top:20px}
+.rules h3{text-align:center;color:var(--pale);font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.rules ol{padding-left:20px;color:#e0cbd9;font:12px/1.9 Arial,sans-serif}
+footer{margin-top:20px;color:#b99caf;font:10px Arial,sans-serif;letter-spacing:.12em}
+#status{min-height:18px;margin:12px auto 0;font:11px/1.5 Arial,sans-serif;color:#e8c9dc}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.numbers{gap:7px}.number{border-radius:12px}.card{padding:27px 18px}.crystal.c1{left:13px}.crystal.c4{right:13px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" aria-labelledby="title">
+<span class="crystal c1" aria-hidden="true">✧</span><span class="crystal c2" aria-hidden="true">◇</span>
+<span class="crystal c3" aria-hidden="true">✧</span><span class="crystal c4" aria-hidden="true">✦</span>
+<div class="eyebrow">A little mystery • A special surprise</div>
+<h1 id="title">Gift of Latidos</h1>
+<p class="subtitle">A gift chosen by chance, a memory made with love.</p>
+<div class="rule"></div>
+<p class="prompt">Choose your lucky number</p>
+<div class="numbers" role="group" aria-label="Choose one gift number">
+<button class="number" type="button" data-number="1" aria-pressed="false" aria-label="Gift number 1">1</button>
+<button class="number" type="button" data-number="2" aria-pressed="false" aria-label="Gift number 2">2</button>
+<button class="number" type="button" data-number="3" aria-pressed="false" aria-label="Gift number 3">3</button>
+<button class="number" type="button" data-number="4" aria-pressed="false" aria-label="Gift number 4">4</button>
+<button class="number" type="button" data-number="5" aria-pressed="false" aria-label="Gift number 5">5</button>
+</div>
+<button class="action" id="reveal" type="button" disabled>Reveal my gift</button>
+<section id="result" aria-live="polite">
+<div class="gift-number" id="gift-number"></div><h2 id="gift-title"></h2><p class="gift-copy" id="gift-copy"></p>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="notice">Choose thoughtfully. A gift is freely given, and every person is free to say yes or no to any plan.</p>
+<div class="rules"><h3>The little rules</h3><ol>
+<li>Choose one number to reveal your surprise.</li>
+<li>Please treat the gift and the person offering it with respect.</li>
+<li>Any date or activity must be agreed on freely by both people.</li>
+<li>No gift creates a debt, pressure, or obligation.</li>
+<li>You can always say no or change your mind about any activity.</li>
+</ol></div>
+<footer>MADE WITH A LITTLE MYSTERY &amp; A LOT OF HEART</footer>
+</section></main>
+<script>
+const gifts={
+  1:{title:"GH₵100",copy:"A little cash surprise, chosen especially for you."},
+  2:{title:"A beautiful perfume",copy:"A lovely fragrance for a special person."},
+  3:{title:"A dress + heels",copy:"A lovely outfit surprise, just as promised."},
+  4:{title:"A restaurant date",copy:"Good food and a lovely time together. The date and details are to be agreed on by both of you."},
+  5:{title:"A special surprise",copy:"Something personal to talk about together. Anything intimate must be freely and clearly agreed to by both people—there is never an obligation."}
+};
+let selected=null,locked=false;
+const buttons=[...document.querySelectorAll(".number")];
+const reveal=document.getElementById("reveal");
+const status=document.getElementById("status");
+buttons.forEach(button=>button.addEventListener("click",()=>{
+  if(locked)return;
+  selected=button.dataset.number;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  reveal.disabled=false;
+}));
+reveal.addEventListener("click",async()=>{
+  if(!selected||locked)return;
+  const gift=gifts[selected];
+  document.getElementById("gift-number").textContent=`YOUR NUMBER: ${selected}`;
+  document.getElementById("gift-title").textContent=gift.title;
+  document.getElementById("gift-copy").textContent=gift.copy;
+  document.getElementById("result").classList.add("show");
+  locked=true;
+  buttons.forEach(b=>b.disabled=true);
+  reveal.disabled=true;
+  reveal.textContent="Gift revealed";
+  status.textContent="Sending the selection notification…";
+  try{
+    const response=await fetch("/.netlify/functions/notify",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({number:selected,gift:gift.title})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"Notification could not be sent.");
+    status.textContent="Your selection has been revealed. Thank you!";
+  }catch(error){
+    status.textContent="Your gift is revealed. Notification setup is not complete yet.";
+    console.error("Gift selection notification:",error);
+  }
+});
+</script>
+</body></html>
