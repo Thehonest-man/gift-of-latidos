@@ -36,6 +36,9 @@ h2{font-size:27px;font-weight:500;color:var(--pale);margin:9px 0}
 .rules ol{padding-left:20px;color:#e0cbd9;font:12px/1.9 Arial,sans-serif}
 footer{margin-top:20px;color:#b99caf;font:10px Arial,sans-serif;letter-spacing:.12em}
 #status{min-height:18px;margin:12px auto 0;font:11px/1.5 Arial,sans-serif;color:#e8c9dc}
+.gallery-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid #e9a9c566;border-radius:999px;color:var(--pale);font:700 10px Arial,sans-serif;letter-spacing:.14em;text-decoration:none;text-transform:uppercase;transition:background-color .2s,border-color .2s}
+.gallery-link:hover{background:#ffffff12;border-color:var(--rose)}
+.gallery-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){.numbers{gap:7px}.number{border-radius:12px}.card{padding:27px 18px}.crystal.c1{left:13px}.crystal.c4{right:13px}}
 </style>
@@ -62,6 +65,7 @@ footer{margin-top:20px;color:#b99caf;font:10px Arial,sans-serif;letter-spacing:.
 <div class="gift-number" id="gift-number"></div><h2 id="gift-title"></h2><p class="gift-copy" id="gift-copy"></p>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
+<a class="gallery-link" href="/gallery/">View gift gallery <span aria-hidden="true">→</span></a>
 <p class="notice">Choose thoughtfully. A gift is freely given, and every person is free to say yes or no to any plan.</p>
 <div class="rules"><h3>The little rules</h3><ol>
 <li>Choose one number to reveal your surprise.</li>
